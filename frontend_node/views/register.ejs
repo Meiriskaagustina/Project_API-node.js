@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register Mahasiswa</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Register Mahasiswa</h1>
+
+  <!-- 🔥 NOTIFIKASI DELETE -->
+  <% if (message === 'delete') { %>
+    <div class="success-box delete-box">
+      <h2>🗑 Data Berhasil Dihapus</h2>
+      <p>Data mahasiswa telah dihapus dari sistem.</p>
+
+      <a href="/register" class="btn-secondary">
+        Kembali ke Register
+      </a>
+    </div>
+  <% } %>
+
+  <% if (!mhs && !message) { %>
+    <!-- FORM REGISTER -->
+    <form action="/register" method="POST">
+      <input type="text" name="nama" placeholder="Nama" required>
+      <input type="text" name="asal_sekolah" placeholder="Asal Sekolah" required>
+
+      <input class="full" type="text" name="alamat_rumah" placeholder="Alamat" required>
+
+      <input type="date" name="tanggal_lahir" required>
+      <input type="number" name="umur" placeholder="Umur" required>
+
+      <input class="full" type="number" name="semester" placeholder="Semester" required>
+
+      <button type="submit">Register</button>
+    </form>
+  <% } %>
+
+  <% if (mhs) { %>
+    <!-- HASIL REGISTER -->
+    <div class="success-box">
+      <h2>✅ Data Berhasil Disimpan</h2>
+
+      <p><b>Nama:</b> <%= mhs.nama %></p>
+      <p><b>Asal Sekolah:</b> <%= mhs.asal_sekolah %></p>
+      <p><b>Alamat:</b> <%= mhs.alamat_rumah %></p>
+      <p><b>Tanggal Lahir:</b> <%= mhs.tanggal_lahir %></p>
+      <p><b>Umur:</b> <%= mhs.umur %></p>
+      <p><b>Semester:</b> <%= mhs.semester %></p>
+
+      <form action="/delete" method="POST" style="margin-top:15px;">
+  <input type="hidden" name="nama" value="<%= mhs.nama %>">
+
+  <button type="submit"
+    onclick="return confirm('Yakin hapus data ini?')"
+    class="btn-danger">
+    🗑 Hapus Mahasiswa
+  </button>
+</form>
+
+
+      <a href="/register" class="btn-secondary">
+        Tambah Mahasiswa Lagi
+      </a>
+    </div>
+  <% } %>
+
+</div>
+
+</body>
+</html>
